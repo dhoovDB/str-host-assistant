@@ -6,10 +6,10 @@ Self-managed short-term rental hosts shouldn't have to choose between running th
 
 Each phase tightens that loop. v1 surfaces the daily picture and flags unbookable gaps before they cost a booking. v3 and v4 absorb cleaner scheduling and maintenance tracking, so the operations loop runs through the system instead of through the host's working memory.
 
-## Current status (2026-11-02)
+## Current status (2026-11-07)
 
-- **Phase:** Ad hoc stays live since 2026-11-01; two owner checks pending (live card persistence, and the 2026-11-02 briefing).
-- **Next:** Owner checks that a checklist toggle and a note on the live ad hoc card survive a reload, and that the 2026-11-02 briefing mentions the stay. Then the move to a new worker URL (not started).
+- **Phase:** Ad hoc stays done (live 2026-11-01; owner checks passed).
+- **Next:** The move to a new worker URL (not started).
 - **Open decisions:** none blocking. The P2 LICENSE item under Developer tooling waits on the owner.
 - **Blockers:** none
 
@@ -197,7 +197,7 @@ Files: `src/config/property.ts`, `src/db/supabase.ts`, `src/demo/fixtures.ts`, `
 
 ---
 
-## Next — ad hoc stays: 🚀 LIVE (2026-11-01), final checks pending
+## Ad hoc stays — ✅ DONE (2026-11-07)
 
 A real gap in the live v1, found 2026-10-25: the dashboard cannot represent a stay that isn't an Airbnb reservation.
 
@@ -218,8 +218,8 @@ A real gap in the live v1, found 2026-10-25: the dashboard cannot represent a st
 - ✅ Write path: `scripts/adhoc-stay.ts` (add, list, update, delete). Round trip verified against the live database on throwaway stays, including delete clearing checklist and notes rows.
 - ✅ `/adhocstay` command in writing-kit.
 - ✅ Live: migration applied, live and demo deployed, first real stay added.
-- ⬜ Owner check on the live card: a checklist toggle and a note survive a reload. Only verified in demo mode, where writes are no-ops.
-- ⬜ The next day's briefing (2026-11-02) mentions the off-platform stay.
+- ✅ Owner check on the live card: a checklist toggle and a note survive a reload.
+- ✅ Owner check: the briefing picks up the off-platform stay.
 
 **Candidate follow-up:** warn when an ad hoc stay's dates aren't blocked on Airbnb, since Airbnb can still sell those nights. The feed's block entries would make this possible; for now `/adhocstay` only reminds the host.
 
@@ -553,4 +553,4 @@ Round 2 found 0 unhelpful votes in 14 weeks (3 helpful votes total), so the fixe
 
 ---
 
-*Last updated: 2026-11-02 (portfolio audit: Current status, backlog items)*
+*Last updated: 2026-11-07 (ad hoc stays done)*
